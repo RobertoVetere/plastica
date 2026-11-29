@@ -58,8 +58,8 @@ started to confuse outer-race faults with ball faults on the audit memory.
 
 **Same learner and guardian on a different machine** (`tools/eval_har.py`, UCI HAR, a body-worn sensor): a care
 monitor that knows sitting, walking and standing learns *lying down* from 20 windows: 0 % → 98.7 % on people it
-never saw. In three of five draws learning it degraded *standing* on the audit memory, and the guardian refused
-those candidates. Only the 16 input features change between the two domains.
+never saw. In three of five draws the candidate got worse at something it already knew (standing, or one more
+false alarm on sitting) and the guardian refused it. Only the 16 input features change between the two domains.
 
 ## How it works
 

@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const cell = createCell($("scene"));
 
 // ------------------------------------------------------------------ connection
-let ws;
+let ws, replay = false;
 function connect() {
   ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
   ws.onmessage = (m) => { try { onLine(JSON.parse(m.data)); } catch (e) { console.error(e); } };
@@ -15,7 +15,7 @@ function connect() {
 function setLink(up) {
   const el = $("link");
   el.className = "pill " + (up ? "up" : "down");
-  el.querySelector("b").textContent = up ? "live from QNX" : "no device";
+  el.querySelector("b").textContent = up ? (replay ? "replay of a QNX session" : "live from QNX") : "no device";
 }
 connect();
 document.querySelectorAll("button[data-cmd]").forEach((b) => b.addEventListener("click", () => {
@@ -180,6 +180,8 @@ function onLine(L) {
     recs.push(...L.history.recs);
     events(L.history.events);
     if (L.accel) $("accel").textContent = L.accel;
+    replay = L.accel === "recorded";
+    if (replay) document.querySelectorAll("button[data-cmd]").forEach((b) => (b.disabled = true));
     return;
   }
   setLink(true);
