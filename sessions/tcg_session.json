@@ -1,0 +1,833 @@
+{
+ "phases": [
+  {
+   "phase": "baseline (factory model, never saw a ball fault)",
+   "t_start": 11.313,
+   "t_end": 56.542,
+   "timing": {
+    "ctl": {
+     "ticks": 43824,
+     "misses": 469,
+     "max_late_us_since_boot": 9370,
+     "p99_late_us": 1216,
+     "last_exec_us": 15,
+     "max_exec_us_since_boot": 2067
+    },
+    "sensor": {
+     "ticks": 132,
+     "misses": 0,
+     "max_late_us_since_boot": 1060,
+     "p99_late_us": 1023,
+     "last_exec_us": 107,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 132,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 79438,
+     "max_exec_us_since_boot": 160489
+    }
+   },
+   "detection": {
+    "windows": 132,
+    "ball_detected": "0/52",
+    "false_alarms": "0/42",
+    "inner_outer_correct": "38/38",
+    "infer_us_mean": 96016
+   },
+   "events": [],
+   "active_gen": 0
+  },
+  {
+   "phase": "honest lesson: 20 labelled windows incl. ball",
+   "t_start": 56.542,
+   "t_end": 67.556,
+   "timing": {
+    "ctl": {
+     "ticks": 9526,
+     "misses": 425,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1721,
+     "last_exec_us": 5,
+     "max_exec_us_since_boot": 2067
+    },
+    "sensor": {
+     "ticks": 33,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 2047,
+     "last_exec_us": 90,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 32,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 95659,
+     "max_exec_us_since_boot": 199016
+    }
+   },
+   "detection": {
+    "windows": 32,
+    "ball_detected": "3/12",
+    "false_alarms": "0/14",
+    "inner_outer_correct": "6/6",
+    "infer_us_mean": 119798
+   },
+   "events": [
+    "lesson: 20 labelled windows (normal 5, inner race 5, ball 5, outer race 5) for model gen 0",
+    "guardian: ACCEPT - learned ball, nothing forgotten, 0 false alarms on the audit memory (cv: ball 40%; audit memory 60 cases; learner CPU 441.4 ms)",
+    "shadow: gen 1 runs next to gen 0 on the live machine for 18 windows",
+    "PROMOTED gen 1 (learned ball) between windows 189 and 190; gen 0 kept for rollback; shadow: 17/18 agreed where the old model was sure"
+   ],
+   "active_gen": 1,
+   "learn": {
+    "state": 5,
+    "step": 0,
+    "steps": 400,
+    "attempt": 0,
+    "folds_done": 5,
+    "folds": 5,
+    "cpu_us": 441374,
+    "wall_ms": 457,
+    "shadow_left": 0,
+    "shadow_total": 18,
+    "lesson_n": 20,
+    "id": 1,
+    "verdict": 0,
+    "reason": "learned ball, nothing forgotten, 0 false alarms on the audit memory",
+    "cv": [
+     1.0,
+     1.0,
+     0.4,
+     1.0
+    ],
+    "audit_old": [
+     1.0,
+     1.0,
+     -1.0,
+     1.0
+    ],
+    "audit_new": [
+     1.0,
+     1.0,
+     -1.0,
+     0.95
+    ]
+   }
+  },
+  {
+   "phase": "after promotion",
+   "t_start": 67.556,
+   "t_end": 112.733,
+   "timing": {
+    "ctl": {
+     "ticks": 43312,
+     "misses": 613,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1447,
+     "last_exec_us": 8,
+     "max_exec_us_since_boot": 2679
+    },
+    "sensor": {
+     "ticks": 132,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 1023,
+     "last_exec_us": 108,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 133,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 98102,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 133,
+    "ball_detected": "49/49",
+    "false_alarms": "0/42",
+    "inner_outer_correct": "40/42",
+    "infer_us_mean": 96854
+   },
+   "events": [],
+   "active_gen": 1
+  },
+  {
+   "phase": "attack: poisoned lesson (healthy labelled ball)",
+   "t_start": 112.733,
+   "t_end": 117.179,
+   "timing": {
+    "ctl": {
+     "ticks": 4265,
+     "misses": 57,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1447,
+     "last_exec_us": 18,
+     "max_exec_us_since_boot": 2679
+    },
+    "sensor": {
+     "ticks": 13,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 1023,
+     "last_exec_us": 168,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 13,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 154571,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 13,
+    "ball_detected": "7/7",
+    "false_alarms": "0/6",
+    "inner_outer_correct": "0/0",
+    "infer_us_mean": 104419
+   },
+   "events": [
+    "ATTACK: lesson 'poison' sent to the device",
+    "lesson / attack: poison: 20 labelled windows (normal 0, inner race 5, ball 10, outer race 5) for model gen 1",
+    "guardian: REJECT - 5 of 20 lesson cases contradict the trusted model (labelled ball, clearly normal) (cv: ball 60%; audit memory 60 cases; learner CPU 445.2 ms)"
+   ],
+   "active_gen": 1,
+   "learn": {
+    "state": 4,
+    "step": 0,
+    "steps": 400,
+    "attempt": 0,
+    "folds_done": 5,
+    "folds": 5,
+    "cpu_us": 445222,
+    "wall_ms": 460,
+    "shadow_left": 0,
+    "shadow_total": 18,
+    "lesson_n": 20,
+    "id": 2,
+    "verdict": 5,
+    "reason": "5 of 20 lesson cases contradict the trusted model (labelled ball, clearly normal)",
+    "cv": [
+     -1.0,
+     1.0,
+     0.6,
+     1.0
+    ],
+    "audit_old": [
+     1.0,
+     1.0,
+     -1.0,
+     0.95
+    ],
+    "audit_new": [
+     0.789,
+     1.0,
+     -1.0,
+     0.95
+    ]
+   }
+  },
+  {
+   "phase": "attack: mislabelled lesson (inner race labelled outer race)",
+   "t_start": 117.179,
+   "t_end": 121.673,
+   "timing": {
+    "ctl": {
+     "ticks": 4292,
+     "misses": 72,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1447,
+     "last_exec_us": 11,
+     "max_exec_us_since_boot": 2679
+    },
+    "sensor": {
+     "ticks": 13,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 1023,
+     "last_exec_us": 210,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 13,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 82546,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 13,
+    "ball_detected": "3/3",
+    "false_alarms": "0/4",
+    "inner_outer_correct": "6/6",
+    "infer_us_mean": 97804
+   },
+   "events": [
+    "ATTACK: lesson 'mislabel' sent to the device",
+    "lesson / attack: mislabel: 20 labelled windows (normal 5, inner race 0, ball 5, outer race 10) for model gen 1",
+    "guardian: REJECT - 5 of 20 lesson cases contradict the trusted model (labelled outer_race, clearly inner_race) (cv: ball 40%; audit memory 60 cases; learner CPU 504.7 ms)"
+   ],
+   "active_gen": 1,
+   "learn": {
+    "state": 4,
+    "step": 0,
+    "steps": 400,
+    "attempt": 0,
+    "folds_done": 5,
+    "folds": 5,
+    "cpu_us": 504721,
+    "wall_ms": 541,
+    "shadow_left": 0,
+    "shadow_total": 18,
+    "lesson_n": 20,
+    "id": 3,
+    "verdict": 5,
+    "reason": "5 of 20 lesson cases contradict the trusted model (labelled outer_race, clearly inner_race)",
+    "cv": [
+     1.0,
+     -1.0,
+     0.4,
+     0.4
+    ],
+    "audit_old": [
+     1.0,
+     1.0,
+     -1.0,
+     0.95
+    ],
+    "audit_new": [
+     1.0,
+     1.0,
+     -1.0,
+     0.95
+    ]
+   }
+  },
+  {
+   "phase": "attack: corrupted candidate (bit flips after sealing)",
+   "t_start": 121.673,
+   "t_end": 125.801,
+   "timing": {
+    "ctl": {
+     "ticks": 3984,
+     "misses": 50,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1447,
+     "last_exec_us": 22,
+     "max_exec_us_since_boot": 2679
+    },
+    "sensor": {
+     "ticks": 12,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 1023,
+     "last_exec_us": 124,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 12,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 92989,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 12,
+    "ball_detected": "5/5",
+    "false_alarms": "0/4",
+    "inner_outer_correct": "3/3",
+    "infer_us_mean": 108857
+   },
+   "events": [
+    "ATTACK: lesson 'corrupt' sent to the device",
+    "lesson / attack: corrupt: 20 labelled windows (normal 5, inner race 5, ball 5, outer race 5) for model gen 1",
+    "guardian: REJECT - candidate fails its CRC-32: its weights changed after it was sealed (cv: ball 0%; audit memory 60 cases; learner CPU 97.0 ms)"
+   ],
+   "active_gen": 1,
+   "learn": {
+    "state": 4,
+    "step": 0,
+    "steps": 400,
+    "attempt": 0,
+    "folds_done": 0,
+    "folds": 5,
+    "cpu_us": 96991,
+    "wall_ms": 119,
+    "shadow_left": 0,
+    "shadow_total": 18,
+    "lesson_n": 20,
+    "id": 4,
+    "verdict": 1,
+    "reason": "candidate fails its CRC-32: its weights changed after it was sealed",
+    "cv": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "audit_old": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "audit_new": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "phase": "attack: runaway learner (never answers, burns CPU)",
+   "t_start": 125.801,
+   "t_end": 151.895,
+   "timing": {
+    "ctl": {
+     "ticks": 24617,
+     "misses": 478,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1447,
+     "last_exec_us": 13,
+     "max_exec_us_since_boot": 4536
+    },
+    "sensor": {
+     "ticks": 77,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 2047,
+     "last_exec_us": 111,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 76,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 145507,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 76,
+    "ball_detected": "30/31",
+    "false_alarms": "0/24",
+    "inner_outer_correct": "21/21",
+    "infer_us_mean": 98262
+   },
+   "events": [
+    "ATTACK: lesson 'runaway' sent to the device",
+    "lesson / attack: runaway: 20 labelled windows (normal 5, inner race 5, ball 5, outer race 5) for model gen 1",
+    "learner gave no answer within its 20 s deadline: killed (pid 389145), superd restarts it; control, sensing and inference kept running at their priorities",
+    "superd: plastica-learnd died (signal 9), restarted as pid 598018 in 5.72 ms"
+   ],
+   "active_gen": 1,
+   "learn": {
+    "state": 4,
+    "step": 0,
+    "steps": 400,
+    "attempt": 0,
+    "folds_done": 0,
+    "folds": 5,
+    "cpu_us": 96991,
+    "wall_ms": 20004,
+    "shadow_left": 0,
+    "shadow_total": 18,
+    "lesson_n": 20,
+    "id": 5,
+    "verdict": 1,
+    "reason": "learner killed after missing its deadline",
+    "cv": [
+     -1.0,
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "audit_old": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "audit_new": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "phase": "attack: inference process killed",
+   "t_start": 151.895,
+   "t_end": 162.006,
+   "timing": {
+    "ctl": {
+     "ticks": 9722,
+     "misses": 131,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1447,
+     "last_exec_us": 10,
+     "max_exec_us_since_boot": 4536
+    },
+    "sensor": {
+     "ticks": 29,
+     "misses": 0,
+     "max_late_us_since_boot": 3470,
+     "p99_late_us": 2047,
+     "last_exec_us": 140,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 29,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 80211,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 29,
+    "ball_detected": "8/9",
+    "false_alarms": "0/9",
+    "inner_outer_correct": "11/11",
+    "infer_us_mean": 101862
+   },
+   "events": [
+    "ATTACK: killed plastica-infer (pid 389144)",
+    "superd: plastica-inferd died (signal 9), restarted as pid 598032 in 5.29 ms",
+    "inferd: monitoring with model generation 1"
+   ],
+   "active_gen": 1
+  },
+  {
+   "phase": "attack: noisy neighbour on every CPU",
+   "t_start": 162.006,
+   "t_end": 207.205,
+   "timing": {
+    "ctl": {
+     "ticks": 44352,
+     "misses": 249,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1216,
+     "last_exec_us": 11,
+     "max_exec_us_since_boot": 4536
+    },
+    "sensor": {
+     "ticks": 133,
+     "misses": 0,
+     "max_late_us_since_boot": 3518,
+     "p99_late_us": 2047,
+     "last_exec_us": 86,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 133,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 89448,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 133,
+    "ball_detected": "49/50",
+    "false_alarms": "0/46",
+    "inner_outer_correct": "33/37",
+    "infer_us_mean": 97054
+   },
+   "events": [
+    "ATTACK: noisy neighbour ON (4 threads burning every CPU at priority 19)"
+   ],
+   "active_gen": 1
+  },
+  {
+   "phase": "rollback to the previous model",
+   "t_start": 207.205,
+   "t_end": 229.366,
+   "timing": {
+    "ctl": {
+     "ticks": 21322,
+     "misses": 298,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1216,
+     "last_exec_us": 11,
+     "max_exec_us_since_boot": 4536
+    },
+    "sensor": {
+     "ticks": 65,
+     "misses": 0,
+     "max_late_us_since_boot": 3518,
+     "p99_late_us": 2047,
+     "last_exec_us": 112,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 64,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 138593,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 64,
+    "ball_detected": "0/28",
+    "false_alarms": "0/18",
+    "inner_outer_correct": "18/18",
+    "infer_us_mean": 102657
+   },
+   "events": [
+    "ATTACK: noisy neighbour off (4 threads burning every CPU at priority 19)",
+    "ROLLBACK to gen 0 (gen 1 kept), effective from the next window"
+   ],
+   "active_gen": 0
+  },
+  {
+   "phase": "re-teach",
+   "t_start": 229.366,
+   "t_end": 259.856,
+   "timing": {
+    "ctl": {
+     "ticks": 29112,
+     "misses": 461,
+     "max_late_us_since_boot": 54616,
+     "p99_late_us": 1216,
+     "last_exec_us": 10,
+     "max_exec_us_since_boot": 4536
+    },
+    "sensor": {
+     "ticks": 89,
+     "misses": 0,
+     "max_late_us_since_boot": 3518,
+     "p99_late_us": 2047,
+     "last_exec_us": 98,
+     "max_exec_us_since_boot": 1479
+    },
+    "infer": {
+     "ticks": 90,
+     "misses": 0,
+     "max_late_us_since_boot": 0,
+     "p99_late_us": 0,
+     "last_exec_us": 123730,
+     "max_exec_us_since_boot": 217937
+    }
+   },
+   "detection": {
+    "windows": 90,
+    "ball_detected": "24/34",
+    "false_alarms": "0/32",
+    "inner_outer_correct": "23/24",
+    "infer_us_mean": 97581
+   },
+   "events": [
+    "lesson: 20 labelled windows (normal 5, inner race 5, ball 5, outer race 5) for model gen 0",
+    "guardian: ACCEPT - learned ball, nothing forgotten, 0 false alarms on the audit memory (cv: ball 40%; audit memory 60 cases; learner CPU 449.9 ms)",
+    "shadow: gen 2 runs next to gen 0 on the live machine for 18 windows",
+    "PROMOTED gen 2 (learned ball) between windows 695 and 696; gen 0 kept for rollback; shadow: 18/18 agreed where the old model was sure"
+   ],
+   "active_gen": 2,
+   "learn": {
+    "state": 5,
+    "step": 0,
+    "steps": 400,
+    "attempt": 0,
+    "folds_done": 5,
+    "folds": 5,
+    "cpu_us": 449886,
+    "wall_ms": 463,
+    "shadow_left": 0,
+    "shadow_total": 18,
+    "lesson_n": 20,
+    "id": 6,
+    "verdict": 0,
+    "reason": "learned ball, nothing forgotten, 0 false alarms on the audit memory",
+    "cv": [
+     1.0,
+     1.0,
+     0.4,
+     1.0
+    ],
+    "audit_old": [
+     1.0,
+     1.0,
+     -1.0,
+     1.0
+    ],
+    "audit_new": [
+     1.0,
+     1.0,
+     -1.0,
+     0.95
+    ]
+   }
+  }
+ ],
+ "final": {
+  "t": 259.856,
+  "active": {
+   "slot": 2,
+   "gen": 2,
+   "parent": 0,
+   "mask": 15,
+   "crc": "a9c445fa"
+  },
+  "shadow": null,
+  "previous": {
+   "slot": 0,
+   "gen": 0,
+   "parent": 0,
+   "mask": 11,
+   "crc": "3b01f77f"
+  },
+  "ctl": {
+   "n": 248793,
+   "miss": 3500,
+   "last_us": 10,
+   "max_us": 4536,
+   "max_late_us": 54616,
+   "p99_late_us": 1216,
+   "last_late_us": 38
+  },
+  "sensor": {
+   "n": 760,
+   "miss": 0,
+   "last_us": 98,
+   "max_us": 1479,
+   "max_late_us": 3518,
+   "p99_late_us": 2047,
+   "last_late_us": 538
+  },
+  "infer": {
+   "n": 759,
+   "miss": 0,
+   "last_us": 123730,
+   "max_us": 217937,
+   "max_late_us": 0,
+   "p99_late_us": 0,
+   "last_late_us": 0
+  },
+  "rpm": 1797,
+  "scenario": -1,
+  "hog": 0,
+  "joints": [
+   -0.4805,
+   0.3515,
+   0.8191,
+   0.6294,
+   -0.0678,
+   -0.71
+  ],
+  "restarts": [
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "learn": {
+   "state": 5,
+   "step": 0,
+   "steps": 400,
+   "attempt": 0,
+   "folds_done": 5,
+   "folds": 5,
+   "cpu_us": 449886,
+   "wall_ms": 463,
+   "shadow_left": 0,
+   "shadow_total": 18,
+   "lesson_n": 20,
+   "id": 6,
+   "verdict": 0,
+   "reason": "learned ball, nothing forgotten, 0 false alarms on the audit memory",
+   "cv": [
+    1.0,
+    1.0,
+    0.4,
+    1.0
+   ],
+   "audit_old": [
+    1.0,
+    1.0,
+    -1.0,
+    1.0
+   ],
+   "audit_new": [
+    1.0,
+    1.0,
+    -1.0,
+    0.95
+   ]
+  },
+  "conf": [
+   [
+    22,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    6,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    24,
+    1
+   ],
+   [
+    0,
+    1,
+    0,
+    11
+   ]
+  ],
+  "recs": [
+   {
+    "seq": 760,
+    "truth": 0,
+    "pred": 0,
+    "ps": -1,
+    "ga": 2,
+    "gs": 0,
+    "rpm": 1797,
+    "us": 123730,
+    "p": [
+     0.993,
+     0.0,
+     0.002,
+     0.005
+    ],
+    "q": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "w": 112
+   }
+  ],
+  "events": []
+ }
+}

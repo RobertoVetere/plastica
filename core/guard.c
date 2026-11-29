@@ -12,7 +12,7 @@ const char *const pl_verdict_name[] = {"accept", "corrupt", "forgets", "false_al
                                        "inconsistent"};
 
 pl_guard_cfg pl_guard_default(void) {
-    pl_guard_cfg g = {0.40f, 0.05f, 0, 0.80f};
+    pl_guard_cfg g = {0.40f, 0.05f, 0, 0.80f, 1};
     return g;
 }
 
@@ -54,7 +54,7 @@ pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const p
      * physics features) are all healthy looks healthy, and vice versa. This catches poison aimed at classes the
      * device does not know yet, which the trusted model cannot judge. */
     int sus = 0, nfault = 0, nhealthy = 0;
-    for (int i = 0; i < nholdout && nmemory >= 3; i++) {
+    for (int i = 0; i < nholdout && nmemory >= 3 && g->health_check; i++) {
         float d[3] = {1e30f, 1e30f, 1e30f};
         int lab[3] = {-1, -1, -1};
         for (int k = 0; k < nmemory; k++) {
@@ -73,20 +73,19 @@ pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const p
         }
         int healthy_nn = (lab[0] == PL_NORMAL) + (lab[1] == PL_NORMAL) + (lab[2] == PL_NORMAL);
         int c = holdout[i].label;
-        int other_known = lab[0] >= 0 && lab[0] == lab[1] && lab[1] == lab[2] && lab[0] != c &&
-                          ((active->class_mask >> c) & 1u);
-        if (c != PL_NORMAL) { nfault++; if (healthy_nn == 3 || other_known) sus++; }
+        if (c != PL_NORMAL) { nfault++; if (healthy_nn == 3) sus++; }
         else { nhealthy++; if (healthy_nn <= 1) sus++; }
     }
     if (sus >= 2 && sus * 5 > nfault + nhealthy) {
         snprintf(r->reason, sizeof r->reason,
-                 "%d of %d lesson cases are labelled against their vibration: they look like another state the device knows",
+                 "%d of %d lesson cases are labelled against their vibration: they look like the opposite health state",
                  sus, nfault + nhealthy);
         return r->verdict = PL_VERDICT_INCONSISTENT;
     }
-    if (r->cand_on_memory.false_alarms > g->max_false_alarms) {
-        snprintf(r->reason, sizeof r->reason, "%d healthy cases of the memory flagged as faults",
-                 r->cand_on_memory.false_alarms);
+    int allowed = r->old_on_memory.false_alarms > g->max_false_alarms ? r->old_on_memory.false_alarms : g->max_false_alarms;
+    if (r->cand_on_memory.false_alarms > allowed) {
+        snprintf(r->reason, sizeof r->reason, "%d healthy cases of the memory flagged as faults (trusted model: %d)",
+                 r->cand_on_memory.false_alarms, r->old_on_memory.false_alarms);
         return r->verdict = PL_VERDICT_FALSE_ALARMS;
     }
     for (int c = 0; c < PL_NC; c++) {
@@ -108,8 +107,9 @@ pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const p
             return r->verdict = PL_VERDICT_DID_NOT_LEARN;
         }
     }
-    snprintf(r->reason, sizeof r->reason, "%s%s%s%s, nothing forgotten, 0 false alarms on the audit memory",
+    snprintf(r->reason, sizeof r->reason, "%s%s%s%s, nothing forgotten, %d false alarms on the audit memory",
              r->new_classes ? "learned" : "no new class", r->new_classes & 2 ? " inner_race" : "",
-             r->new_classes & 4 ? " ball" : "", r->new_classes & 8 ? " outer_race" : "");
+             r->new_classes & 4 ? " ball" : "", r->new_classes & 8 ? " outer_race" : "",
+             r->cand_on_memory.false_alarms);
     return r->verdict = PL_VERDICT_ACCEPT;
 }

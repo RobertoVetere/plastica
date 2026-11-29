@@ -153,6 +153,7 @@ typedef struct {
     float max_old_drop;         /* no previously known class may lose more recall than this on the memory */
     int max_false_alarms;       /* on healthy memory cases */
     float min_balanced_acc;     /* on memory + lesson */
+    int health_check;           /* condition monitoring: class 0 is "healthy"; check labels against vibration */
 } pl_guard_cfg;
 
 pl_guard_cfg pl_guard_default(void);

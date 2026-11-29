@@ -10,7 +10,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIB = os.environ.get("PLASTICA_LIB", os.path.join(ROOT, "build", "libplastica.so"))
-DATA = os.environ.get("PLASTICA_DATA", "/home/claude/data")
+DATA = os.environ.get("PLASTICA_DATA", os.path.join(ROOT, "data"))
 CWRU = os.path.join(DATA, "CWRU_Bearing_NumPy", "Data")
 
 NC, NF, NMAX = 4, 16, 16384
@@ -60,7 +60,7 @@ class Learner(C.Structure):
 
 class GuardCfg(C.Structure):
     _fields_ = [("min_new_recall", C.c_float), ("max_old_drop", C.c_float), ("max_false_alarms", C.c_int),
-                ("min_balanced_acc", C.c_float)]
+                ("min_balanced_acc", C.c_float), ("health_check", C.c_int)]
 
 
 class GuardReport(C.Structure):

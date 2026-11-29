@@ -63,7 +63,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball , nothing forgotten, 0 false alarms"
+   "learned ball, nothing forgotten, 0 false alarms on the audit memory"
   ],
   "cv_on_device": {
    "normal": 1.0,
@@ -145,7 +145,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball , nothing forgotten, 0 false alarms"
+   "learned ball, nothing forgotten, 0 false alarms on the audit memory"
   ],
   "cv_on_device": {
    "normal": 1.0,
@@ -227,7 +227,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball , nothing forgotten, 0 false alarms"
+   "learned ball, nothing forgotten, 0 false alarms on the audit memory"
   ],
   "cv_on_device": {
    "normal": 1.0,
@@ -309,7 +309,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball , nothing forgotten, 0 false alarms"
+   "learned ball, nothing forgotten, 0 false alarms on the audit memory"
   ],
   "cv_on_device": {
    "normal": 1.0,
@@ -391,7 +391,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball , nothing forgotten, 0 false alarms"
+   "learned ball, nothing forgotten, 0 false alarms on the audit memory"
   ],
   "cv_on_device": {
    "normal": 1.0,

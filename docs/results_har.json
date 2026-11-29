@@ -1,0 +1,132 @@
+[
+ {
+  "seed": 0,
+  "v1": {
+   "balanced_acc": 65.1,
+   "recall": {
+    "sitting": 75.2,
+    "walking": 100.0,
+    "lying (new)": 0.0,
+    "standing": 85.3
+   }
+  },
+  "v2": {
+   "balanced_acc": 89.4,
+   "recall": {
+    "sitting": 76.6,
+    "walking": 100.0,
+    "lying (new)": 100.0,
+    "standing": 80.8
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball, nothing forgotten, 1 false alarms on the audit memory"
+  ],
+  "test_windows": 2056
+ },
+ {
+  "seed": 1,
+  "v1": {
+   "balanced_acc": 66.3,
+   "recall": {
+    "sitting": 75.6,
+    "walking": 100.0,
+    "lying (new)": 0.0,
+    "standing": 89.7
+   }
+  },
+  "v2": {
+   "balanced_acc": 88.7,
+   "recall": {
+    "sitting": 84.1,
+    "walking": 100.0,
+    "lying (new)": 95.0,
+    "standing": 75.6
+   }
+  },
+  "guardian": [
+   "forgets",
+   "forgets outer_race: recall on memory 86% -> 71%"
+  ],
+  "test_windows": 2056
+ },
+ {
+  "seed": 2,
+  "v1": {
+   "balanced_acc": 65.1,
+   "recall": {
+    "sitting": 74.7,
+    "walking": 100.0,
+    "lying (new)": 0.0,
+    "standing": 85.7
+   }
+  },
+  "v2": {
+   "balanced_acc": 90.1,
+   "recall": {
+    "sitting": 79.2,
+    "walking": 100.0,
+    "lying (new)": 98.7,
+    "standing": 82.5
+   }
+  },
+  "guardian": [
+   "forgets",
+   "forgets outer_race: recall on memory 95% -> 84%"
+  ],
+  "test_windows": 2056
+ },
+ {
+  "seed": 3,
+  "v1": {
+   "balanced_acc": 64.7,
+   "recall": {
+    "sitting": 73.9,
+    "walking": 100.0,
+    "lying (new)": 0.0,
+    "standing": 84.8
+   }
+  },
+  "v2": {
+   "balanced_acc": 89.4,
+   "recall": {
+    "sitting": 74.3,
+    "walking": 100.0,
+    "lying (new)": 99.8,
+    "standing": 83.6
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball, nothing forgotten, 5 false alarms on the audit memory"
+  ],
+  "test_windows": 2056
+ },
+ {
+  "seed": 4,
+  "v1": {
+   "balanced_acc": 65.9,
+   "recall": {
+    "sitting": 76.0,
+    "walking": 100.0,
+    "lying (new)": 0.0,
+    "standing": 87.6
+   }
+  },
+  "v2": {
+   "balanced_acc": 89.7,
+   "recall": {
+    "sitting": 76.8,
+    "walking": 100.0,
+    "lying (new)": 99.8,
+    "standing": 82.1
+   }
+  },
+  "guardian": [
+   "false_alarms",
+   "2 healthy cases of the memory flagged as faults (trusted model: 1)"
+  ],
+  "test_windows": 2056
+ }
+]
