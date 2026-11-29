@@ -1,0 +1,7 @@
+build/
+qnx/build/
+qnx/vm/
+__pycache__/
+*.pyc
+node_modules/
+dash/dist/

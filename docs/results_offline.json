@@ -1,0 +1,412 @@
+[
+ {
+  "seed": 0,
+  "cfg": {
+   "iterations": 400,
+   "lr": 0.05000000074505806,
+   "l2": 0.019999999552965164,
+   "l2_anchor": 0.0,
+   "anchor_known": 0.0,
+   "replay_weight": 4.0,
+   "seed": 12345
+  },
+  "v1": {
+   "test1": {
+    "balanced_acc": 74.6,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 98.2,
+     "ball": 0.0,
+     "outer_race": 100.0
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 61.5,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 50.0,
+     "ball": 0.0,
+     "outer_race": 95.8
+    },
+    "false_alarms": "0/43"
+   }
+  },
+  "v2": {
+   "test1": {
+    "balanced_acc": 90.4,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 82.3,
+     "outer_race": 82.1
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 62.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 47.4,
+     "ball": 5.6,
+     "outer_race": 96.1
+    },
+    "false_alarms": "0/43"
+   },
+   "test2_by_size": {
+    "0": 100.0,
+    "7": 80.0,
+    "14": 35.1,
+    "21": 75.9,
+    "28": 0.0
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball , nothing forgotten, 0 false alarms"
+  ],
+  "cv_on_device": {
+   "normal": 1.0,
+   "inner_race": 1.0,
+   "ball": 0.4,
+   "outer_race": 1.0
+  },
+  "sizes": {
+   "dev": 243,
+   "factory": 420,
+   "lesson": 20,
+   "replay": 59,
+   "audit": 60,
+   "test1": 559,
+   "test2": 913
+  }
+ },
+ {
+  "seed": 1,
+  "cfg": {
+   "iterations": 400,
+   "lr": 0.05000000074505806,
+   "l2": 0.019999999552965164,
+   "l2_anchor": 0.0,
+   "anchor_known": 0.0,
+   "replay_weight": 4.0,
+   "seed": 12345
+  },
+  "v1": {
+   "test1": {
+    "balanced_acc": 74.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 0.0,
+     "outer_race": 100.0
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 62.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 50.9,
+     "ball": 0.0,
+     "outer_race": 98.3
+    },
+    "false_alarms": "0/43"
+   }
+  },
+  "v2": {
+   "test1": {
+    "balanced_acc": 93.2,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 76.9,
+     "outer_race": 98.5
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 61.8,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 45.7,
+     "ball": 2.6,
+     "outer_race": 99.0
+    },
+    "false_alarms": "0/43"
+   },
+   "test2_by_size": {
+    "0": 100.0,
+    "7": 80.3,
+    "14": 33.9,
+    "21": 76.6,
+    "28": 0.0
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball , nothing forgotten, 0 false alarms"
+  ],
+  "cv_on_device": {
+   "normal": 1.0,
+   "inner_race": 1.0,
+   "ball": 0.4,
+   "outer_race": 1.0
+  },
+  "sizes": {
+   "dev": 243,
+   "factory": 436,
+   "lesson": 20,
+   "replay": 59,
+   "audit": 59,
+   "test1": 559,
+   "test2": 913
+  }
+ },
+ {
+  "seed": 2,
+  "cfg": {
+   "iterations": 400,
+   "lr": 0.05000000074505806,
+   "l2": 0.019999999552965164,
+   "l2_anchor": 0.0,
+   "anchor_known": 0.0,
+   "replay_weight": 4.0,
+   "seed": 12345
+  },
+  "v1": {
+   "test1": {
+    "balanced_acc": 74.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 0.0,
+     "outer_race": 100.0
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 63.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 54.3,
+     "ball": 0.0,
+     "outer_race": 99.0
+    },
+    "false_alarms": "0/43"
+   }
+  },
+  "v2": {
+   "test1": {
+    "balanced_acc": 89.5,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 63.1,
+     "outer_race": 97.4
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 64.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 49.1,
+     "ball": 8.6,
+     "outer_race": 99.3
+    },
+    "false_alarms": "0/43"
+   },
+   "test2_by_size": {
+    "0": 100.0,
+    "7": 80.7,
+    "14": 32.2,
+    "21": 85.2,
+    "28": 0.0
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball , nothing forgotten, 0 false alarms"
+  ],
+  "cv_on_device": {
+   "normal": 1.0,
+   "inner_race": 1.0,
+   "ball": 0.4,
+   "outer_race": 1.0
+  },
+  "sizes": {
+   "dev": 243,
+   "factory": 430,
+   "lesson": 20,
+   "replay": 58,
+   "audit": 58,
+   "test1": 559,
+   "test2": 913
+  }
+ },
+ {
+  "seed": 3,
+  "cfg": {
+   "iterations": 400,
+   "lr": 0.05000000074505806,
+   "l2": 0.019999999552965164,
+   "l2_anchor": 0.0,
+   "anchor_known": 0.0,
+   "replay_weight": 4.0,
+   "seed": 12345
+  },
+  "v1": {
+   "test1": {
+    "balanced_acc": 74.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 0.0,
+     "outer_race": 100.0
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 63.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 54.3,
+     "ball": 0.0,
+     "outer_race": 99.0
+    },
+    "false_alarms": "0/43"
+   }
+  },
+  "v2": {
+   "test1": {
+    "balanced_acc": 91.8,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 80.8,
+     "outer_race": 89.1
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 60.7,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 48.7,
+     "ball": 8.2,
+     "outer_race": 85.7
+    },
+    "false_alarms": "0/43"
+   },
+   "test2_by_size": {
+    "0": 100.0,
+    "7": 80.0,
+    "14": 8.6,
+    "21": 80.3,
+    "28": 0.0
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball , nothing forgotten, 0 false alarms"
+  ],
+  "cv_on_device": {
+   "normal": 1.0,
+   "inner_race": 1.0,
+   "ball": 0.6,
+   "outer_race": 1.0
+  },
+  "sizes": {
+   "dev": 243,
+   "factory": 430,
+   "lesson": 20,
+   "replay": 57,
+   "audit": 57,
+   "test1": 559,
+   "test2": 913
+  }
+ },
+ {
+  "seed": 4,
+  "cfg": {
+   "iterations": 400,
+   "lr": 0.05000000074505806,
+   "l2": 0.019999999552965164,
+   "l2_anchor": 0.0,
+   "anchor_known": 0.0,
+   "replay_weight": 4.0,
+   "seed": 12345
+  },
+  "v1": {
+   "test1": {
+    "balanced_acc": 74.3,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 0.0,
+     "outer_race": 100.0
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 60.8,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 50.0,
+     "ball": 0.0,
+     "outer_race": 93.1
+    },
+    "false_alarms": "0/43"
+   }
+  },
+  "v2": {
+   "test1": {
+    "balanced_acc": 94.6,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 97.3,
+     "ball": 91.5,
+     "outer_race": 89.4
+    },
+    "false_alarms": "0/43"
+   },
+   "test2": {
+    "balanced_acc": 69.4,
+    "recall": {
+     "normal": 100.0,
+     "inner_race": 59.5,
+     "ball": 31.9,
+     "outer_race": 86.2
+    },
+    "false_alarms": "0/43"
+   },
+   "test2_by_size": {
+    "0": 100.0,
+    "7": 87.6,
+    "14": 24.7,
+    "21": 91.4,
+    "28": 0.0
+   }
+  },
+  "guardian": [
+   "accept",
+   "learned ball , nothing forgotten, 0 false alarms"
+  ],
+  "cv_on_device": {
+   "normal": 1.0,
+   "inner_race": 1.0,
+   "ball": 0.6,
+   "outer_race": 1.0
+  },
+  "sizes": {
+   "dev": 243,
+   "factory": 438,
+   "lesson": 20,
+   "replay": 57,
+   "audit": 57,
+   "test1": 559,
+   "test2": 913
+  }
+ }
+]
