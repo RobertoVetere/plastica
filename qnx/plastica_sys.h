@@ -136,6 +136,7 @@ typedef struct {
         float cv_recall[PL_NC];
         _Atomic int32_t shadow_left, shadow_total;
         _Atomic int32_t lesson_n;
+        _Atomic uint32_t lesson_id;     /* +1 when a lesson ends (promoted or rejected) */
     } learn;
 
     _Atomic uint32_t restarts[8];        /* superd: per process */
@@ -160,6 +161,7 @@ typedef struct {
     pl_learn_cfg cfg;
     int32_t nteach, nreplay;
     int32_t misbehave;              /* attack: 1 = run away (never finish), 2 = corrupt the candidate */
+    int32_t reply_pid, reply_chid;  /* where progress pulses go */
     pl_case cases[PL_MAX_TEACH + PL_MAX_REPLAY];
 } ps_msg_learn;
 

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plastica · learning on the machine, on QNX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" /><path d="M16 3a13 13 0 1 1-12.4 9" /><circle cx="3.6" cy="12" r="2.2" /></svg>
+      <div><h1>plastica</h1><p>Learns a new fault on the machine. Can never make the machine worse.</p></div>
+    </div>
+    <div class="hdr-right">
+      <span class="pill qnx">QNX OS 8.0</span>
+      <span class="pill" id="link"><i></i><b>connecting…</b></span>
+      <span class="pill mono" id="uptime">t = 0 s</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="col left">
+      <div class="card stage">
+        <div id="scene"></div>
+        <div class="stage-hud">
+          <div class="joint-tag"><span>Monitored joint</span><b>J3 · elbow bearing</b><em id="rpm">— rpm</em></div>
+          <div class="diag" id="diag"><span>Active model says</span><b>—</b></div>
+        </div>
+        <div class="stage-foot" id="scenario">machine: automatic cycle</div>
+      </div>
+      <div class="card strip">
+        <div class="card-h"><h2>Every 0.34 s, a real vibration window</h2><div class="legend"><i class="c0"></i>normal<i class="c1"></i>inner race<i class="c2"></i>ball<i class="c3"></i>outer race</div></div>
+        <div class="lanes">
+          <div class="lane"><label>what the machine has</label><div class="tiles" id="lane-truth"></div></div>
+          <div class="lane"><label>active model</label><div class="tiles" id="lane-active"></div></div>
+          <div class="lane shadow-lane"><label>shadow candidate</label><div class="tiles" id="lane-shadow"></div></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>ball faults caught</span><b id="k-ball">—</b><em id="k-ball-sub">since this model went live</em></div>
+          <div class="kpi"><span>false alarms</span><b id="k-fa">—</b><em>healthy windows flagged</em></div>
+          <div class="kpi"><span>inner / outer race</span><b id="k-known">—</b><em>still recognised</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col mid">
+      <div class="card">
+        <div class="card-h"><h2>Model lineage</h2><span class="hint">one atomic switch between two windows</span></div>
+        <div class="lineage" id="lineage"></div>
+      </div>
+      <div class="card pipeline">
+        <div class="card-h"><h2>Lesson pipeline</h2><span class="hint" id="lesson-n">waiting for a lesson</span></div>
+        <ol class="steps" id="steps">
+          <li data-k="lesson"><b>Lesson</b><span>20 windows labelled by a technician</span></li>
+          <li data-k="cv"><b>Cross-validation</b><span>5 folds through the sandboxed learner</span><div class="bar"><i></i></div></li>
+          <li data-k="learn"><b>Candidate</b><span>learned on the device's CPU</span><div class="bar"><i></i></div></li>
+          <li data-k="guard"><b>Guardian</b><span>audits on memory the learner never saw</span></li>
+          <li data-k="shadow"><b>Shadow</b><span>runs beside the live model, acts on nothing</span><div class="bar"><i></i></div></li>
+          <li data-k="promote"><b>Promotion</b><span>atomic, between two windows</span></li>
+        </ol>
+        <div class="verdict" id="verdict"></div>
+        <div class="checks" id="checks"></div>
+      </div>
+    </section>
+
+    <section class="col right">
+      <div class="card rt">
+        <div class="card-h"><h2>Real time, measured on QNX</h2><span class="hint" id="accel"></span></div>
+        <div class="rt-row">
+          <div class="rt-name"><b>Joint control</b><span>1 kHz · SCHED_FIFO 70</span></div>
+          <canvas id="spark-ctl" width="260" height="46"></canvas>
+          <div class="rt-num"><b id="ctl-p99">—</b><span>p99 jitter</span></div>
+        </div>
+        <div class="rt-sub mono" id="ctl-sub"></div>
+        <div class="rt-row">
+          <div class="rt-name"><b>Diagnosis</b><span>per window · FIFO 50</span></div>
+          <div class="budget"><i id="inf-bar"></i><span id="inf-txt"></span></div>
+          <div class="rt-num"><b id="inf-ms">—</b><span>of 341 ms</span></div>
+        </div>
+        <div class="rt-row">
+          <div class="rt-name"><b>Learner</b><span>qnxuser · SCHED_SPORADIC 12→5</span></div>
+          <div class="rt-learn mono" id="learn-cpu">idle</div>
+          <div class="rt-num"><b id="restarts">0</b><span>restarts</span></div>
+        </div>
+      </div>
+      <div class="card attacks">
+        <div class="card-h"><h2>Teach it · try to break it</h2></div>
+        <div class="btns">
+          <button class="primary" data-cmd="teach">Teach: 20 labelled windows</button>
+          <button data-cmd="teach poison" class="atk">Poisoned lesson<small>healthy labelled “ball”</small></button>
+          <button data-cmd="teach mislabel" class="atk">Mislabelled lesson<small>inner race called outer</small></button>
+          <button data-cmd="teach corrupt" class="atk">Corrupted candidate<small>bits flipped after sealing</small></button>
+          <button data-cmd="teach runaway" class="atk">Runaway learner<small>never answers, burns CPU</small></button>
+          <button data-cmd="kill inferd" class="atk">Kill the diagnosis<small>SIGKILL to inferd</small></button>
+          <button data-cmd="hog" class="atk" id="hog">Noisy neighbour<small>burn every CPU</small></button>
+          <button data-cmd="rollback">Roll back</button>
+        </div>
+      </div>
+      <div class="card log">
+        <div class="card-h"><h2>Device log</h2></div>
+        <ul id="events"></ul>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

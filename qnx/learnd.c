@@ -79,10 +79,10 @@ int main(void) {
         if (rcvid == -1) continue;
         if (rcvid == 0) continue;
         if (req.type == _IO_CONNECT) { MsgReply(rcvid, EOK, NULL, 0); continue; }
-        if (req.type != PS_MSG_LEARN || info.msglen < offsetof(ps_msg_learn, cases)) { MsgError(rcvid, EINVAL); continue; }
+        if (req.type != PS_MSG_LEARN || info.msglen < (long)offsetof(ps_msg_learn, cases)) { MsgError(rcvid, EINVAL); continue; }
 
         /* the guardian waits for us on this rcvid; progress pulses go back on its connection */
-        int coid = ConnectAttach(info.nd, info.pid, info.chid, _NTO_SIDE_CHANNEL, 0);
+        int coid = ConnectAttach(0, req.reply_pid, req.reply_chid, _NTO_SIDE_CHANNEL, 0);
         uint64_t c0 = cpu_ns();
         memset(&rep, 0, sizeof rep);
         if (pl_learn_begin(&L, &req.parent, req.cases, req.nteach, req.cases + req.nteach, req.nreplay, &req.cfg) != 0) {

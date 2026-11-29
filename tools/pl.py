@@ -18,6 +18,7 @@ CLASSES = ["normal", "inner_race", "ball", "outer_race"]
 CODE = {"Normal": 0, "IR": 1, "B": 2, "OR": 3}
 NP = NC * NF + NC
 MAX_TEACH, MAX_REPLAY = 64, 256
+PK_LIVE, PK_LESSON = 0, 1
 
 
 class Orders(C.Structure):

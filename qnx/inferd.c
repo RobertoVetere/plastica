@@ -80,7 +80,8 @@ static void run_window(uint64_t seq) {
     atomic_store(&S->recent_head, h + 1);
 
     uint32_t period = atomic_load(&S->win_period_us);
-    uint32_t late = (uint32_t)((t0 > 0 ? 0 : 0));
+    (void)t0;
+    uint32_t late = 0;
     ps_timing_add(&S->t_infer, late, exec, period && exec > period);
 }
 

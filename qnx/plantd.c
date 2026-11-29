@@ -49,18 +49,16 @@ static void *control(void *arg) {
     timer_settime(tid, 0, &it, NULL);
 
     double q[6] = {0}, dq[6] = {0};
-    uint64_t start = ps_now_ns(), k = 0;
+    uint64_t prev = 0;
     struct _pulse pulse;
     for (;;) {
         if (MsgReceivePulse(chid, &pulse, sizeof pulse, NULL) == -1) continue;
         uint64_t now = ps_now_ns(), c0 = ClockCycles();
-        k++;
-        uint64_t expected = start + k * period_us * 1000ull;
-        uint32_t late = now > expected ? (uint32_t)((now - expected) / 1000) : 0;
-        if (late > 50 * period_us) { /* resynchronise after a long pause (e.g. VM suspended) */
-            start = now - k * period_us * 1000ull;
-            late = 0;
-        }
+        /* jitter: how much later than one period after the previous tick this tick started.
+         * A deadline is missed when a whole period is lost (interval >= 2 periods). */
+        uint64_t dt = prev ? now - prev : period_us * 1000ull;
+        prev = now;
+        uint32_t late = dt > period_us * 1000ull ? (uint32_t)((dt - period_us * 1000ull) / 1000) : 0;
         /* pick-and-place: smooth periodic references, PD + simple joint dynamics */
         double t = (double)(now - S->boot_ns) * 1e-9;
         for (int j = 0; j < 6; j++) {
@@ -73,7 +71,7 @@ static void *control(void *arg) {
             S->joint_pos[j] = (float)q[j];
         }
         uint32_t exec = ps_cycles_to_us(ClockCycles() - c0);
-        ps_timing_add(&S->t_ctl, late, exec, late + exec > period_us);
+        ps_timing_add(&S->t_ctl, late, exec, late >= period_us);
     }
     return NULL;
 }
@@ -112,16 +110,15 @@ static void *sensor(void *arg) {
     atomic_store(&S->win_period_us, period_us);
     struct itimerspec it = {{0, period_us * 1000}, {0, period_us * 1000}};
     timer_settime(tid, 0, &it, NULL);
-    uint64_t start = ps_now_ns(), k = 0;
+    uint64_t prev = 0;
     int si = 0, left = AUTO[0].len;
     struct _pulse pulse;
     for (;;) {
         if (MsgReceivePulse(chid, &pulse, sizeof pulse, NULL) == -1) continue;
         uint64_t now = ps_now_ns(), c0 = ClockCycles();
-        k++;
-        uint64_t expected = start + k * (uint64_t)period_us * 1000ull;
-        uint32_t late = now > expected ? (uint32_t)((now - expected) / 1000) : 0;
-        if (late > 10 * period_us) { start = now - k * (uint64_t)period_us * 1000ull; late = 0; }
+        uint64_t dt = prev ? now - prev : (uint64_t)period_us * 1000ull;
+        prev = now;
+        uint32_t late = dt > period_us * 1000ull ? (uint32_t)((dt - period_us * 1000ull) / 1000) : 0;
 
         int sc = atomic_load(&S->scenario), cls;
         if (sc < 0) { /* auto */
@@ -147,12 +144,12 @@ static void *sensor(void *arg) {
         atomic_store(&S->win_head, seq);
         atomic_store(&S->joint_rpm, src->rpm);
         if (infer < 0) infer = name_open(PS_INFER_NAME, 0);
-        if (infer >= 0 && MsgSendPulse(infer, -1, PULSE_TICK, (int)seq) == -1) {
+        if (infer >= 0 && MsgSendPulse(infer, 50, PULSE_TICK, (int)seq) == -1) {
             name_close(infer);
             infer = -1;
         }
         uint32_t exec = ps_cycles_to_us(ClockCycles() - c0);
-        ps_timing_add(&S->t_sensor, late, exec, late + exec > period_us);
+        ps_timing_add(&S->t_sensor, late, exec, late >= period_us);
     }
     return NULL;
 }

@@ -1,0 +1,21 @@
+{
+  "name": "plastica-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Live dashboard for Plastica on QNX 8.0: bridges the device's TCP telemetry to the browser.",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "start": "node server.mjs",
+    "replay": "node server.mjs --replay ../sessions/demo.jsonl"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  },
+  "license": "Apache-2.0"
+}

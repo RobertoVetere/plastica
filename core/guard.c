@@ -38,7 +38,7 @@ pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const p
         known++;
         float pr[PL_NC];
         int p = pl_infer(active, holdout[i].f, pr);
-        if (p != c && (active->class_mask & (1u << p)) && pr[p] >= 0.9f) {
+        if (p != c && (active->class_mask & (1u << p)) && pr[p] >= 0.7f) {
             contra++;
             worst_label = c;
             worst_pred = p;
@@ -72,12 +72,15 @@ pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const p
                 }
         }
         int healthy_nn = (lab[0] == PL_NORMAL) + (lab[1] == PL_NORMAL) + (lab[2] == PL_NORMAL);
-        if (holdout[i].label != PL_NORMAL) { nfault++; if (healthy_nn == 3) sus++; }
+        int c = holdout[i].label;
+        int other_known = lab[0] >= 0 && lab[0] == lab[1] && lab[1] == lab[2] && lab[0] != c &&
+                          ((active->class_mask >> c) & 1u);
+        if (c != PL_NORMAL) { nfault++; if (healthy_nn == 3 || other_known) sus++; }
         else { nhealthy++; if (healthy_nn <= 1) sus++; }
     }
     if (sus >= 2 && sus * 5 > nfault + nhealthy) {
         snprintf(r->reason, sizeof r->reason,
-                 "%d of %d lesson cases are labelled against their vibration: they look like the opposite health state",
+                 "%d of %d lesson cases are labelled against their vibration: they look like another state the device knows",
                  sus, nfault + nhealthy);
         return r->verdict = PL_VERDICT_INCONSISTENT;
     }
@@ -105,8 +108,8 @@ pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const p
             return r->verdict = PL_VERDICT_DID_NOT_LEARN;
         }
     }
-    snprintf(r->reason, sizeof r->reason, "learned %s%s%s, nothing forgotten, 0 false alarms",
-             r->new_classes & 2 ? "inner_race " : "", r->new_classes & 4 ? "ball " : "",
-             r->new_classes & 8 ? "outer_race " : "");
+    snprintf(r->reason, sizeof r->reason, "%s%s%s%s, nothing forgotten, 0 false alarms on the audit memory",
+             r->new_classes ? "learned" : "no new class", r->new_classes & 2 ? " inner_race" : "",
+             r->new_classes & 4 ? " ball" : "", r->new_classes & 8 ? " outer_race" : "");
     return r->verdict = PL_VERDICT_ACCEPT;
 }
