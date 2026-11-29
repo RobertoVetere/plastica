@@ -176,6 +176,12 @@ function events(evs) {
 
 function onLine(L) {
   if (L.link) { setLink(L.link === "up"); return; }
+  if (L.history) {
+    recs.push(...L.history.recs);
+    events(L.history.events);
+    if (L.accel) $("accel").textContent = L.accel;
+    return;
+  }
   setLink(true);
   for (const r of L.recs) recs.push(r);
   if (recs.length > 2000) recs.splice(0, recs.length - 2000);

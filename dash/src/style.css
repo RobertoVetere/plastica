@@ -96,6 +96,7 @@ h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color
 .steps li.run { color: var(--txt); background: rgba(255, 200, 87, .06); border-color: rgba(255, 200, 87, .25); }
 .steps li.run::before { border-color: var(--amber); color: var(--amber); }
 .steps li.done { color: var(--dim); }
+.steps li.done .bar i { background: #2c6e55; }
 .steps li.done::before { content: "✓"; color: var(--ok); border-color: var(--ok); }
 .steps li.fail { color: var(--txt); background: rgba(255, 93, 115, .07); border-color: rgba(255, 93, 115, .35); }
 .steps li.fail::before { content: "✕"; color: var(--bad); border-color: var(--bad); }

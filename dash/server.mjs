@@ -32,7 +32,19 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocketServer({ server, path: "/ws" });
 const clients = new Set();
 const out = record ? fs.createWriteStream(record, { flags: "a" }) : null;
-const broadcast = (line) => { for (const c of clients) if (c.readyState === 1) c.send(line); };
+// late-joining browsers get the recent history (events and windows) so the page is never empty
+const history = { recs: [], events: [] };
+const remember = (line) => {
+  try {
+    const j = JSON.parse(line);
+    if (j.recs) history.recs.push(...j.recs);
+    if (j.events) history.events.push(...j.events);
+    history.recs = history.recs.slice(-200);
+    history.events = history.events.slice(-120);
+  } catch {}
+};
+const accel = arg("--accel", replay ? "recorded" : "");
+const broadcast = (line) => { remember(line); for (const c of clients) if (c.readyState === 1) c.send(line); };
 let device = null;
 
 if (replay) {
@@ -71,6 +83,7 @@ if (replay) {
 
 wss.on("connection", (ws) => {
   clients.add(ws);
+  ws.send(JSON.stringify({ history, accel }));
   ws.on("message", (m) => {
     const cmd = m.toString().trim();
     if (!/^(teach( honest| poison| mislabel| runaway| corrupt)?|rollback|scenario \w+|hog (on|off)|kill (inferd|learnd))$/.test(cmd)) return;
