@@ -175,11 +175,14 @@ typedef struct {
     char reason[160];
 } pl_guard_report;
 
-/* Decides whether a candidate may replace the active model. memory: cases the device already trusts.
- * holdout: lesson cases that the learner did NOT train on (the guardian keeps them back). */
+/* Decides whether a candidate may replace the active model.
+ *   memory    : cases the device already trusts and the learner never trained on (the audit half).
+ *   lesson    : the operator's cases (checked for consistency with what the device knows).
+ *   cv_recall : per-class recall of the lesson measured by cross-validation (each lesson case predicted by a
+ *               model that did not train on it); this is how "did it really learn the new class" is judged. */
 pl_verdict pl_guard_check(const pl_guard_cfg *g, const pl_model *active, const pl_model *cand,
-                          const pl_case *memory, int nmemory, const pl_case *holdout, int nholdout,
-                          pl_guard_report *r);
+                          const pl_case *memory, int nmemory, const pl_case *lesson, int nlesson,
+                          const float cv_recall[PL_NC], pl_guard_report *r);
 
 #ifdef __cplusplus
 }

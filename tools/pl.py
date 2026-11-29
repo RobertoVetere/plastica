@@ -89,7 +89,7 @@ lib.pl_model_seal.argtypes = [C.POINTER(Model)]
 lib.pl_model_check.argtypes = [C.POINTER(Model)]
 lib.pl_evaluate.argtypes = [C.POINTER(Model), C.POINTER(Case), C.c_int, C.POINTER(Eval)]
 lib.pl_guard_check.argtypes = [C.POINTER(GuardCfg), C.POINTER(Model), C.POINTER(Model), C.POINTER(Case), C.c_int,
-                               C.POINTER(Case), C.c_int, C.POINTER(GuardReport)]
+                               C.POINTER(Case), C.c_int, C.POINTER(C.c_float), C.POINTER(GuardReport)]
 VERDICTS = ["accept", "corrupt", "forgets", "false_alarms", "did_not_learn", "inconsistent"]
 
 SKF6205 = Bearing(9, 0.3126, 1.537, 0.0)
@@ -172,7 +172,7 @@ def init_model(F, seed=0):
 
 def learn(parent, teach, replay=(None, None), cfg=None, gen=1):
     L = Learner()
-    tc, tn = cases(*teach) if len(teach[1]) else ((Case * 1)(), 0)
+    tc, tn = cases(*teach, origin=1) if len(teach[1]) else ((Case * 1)(), 0)
     if replay[0] is not None and len(replay[1]):
         rc, rn = cases(*replay)
     else:

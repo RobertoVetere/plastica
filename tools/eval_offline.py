@@ -58,12 +58,13 @@ def factory_model(t, idx, seed=0):
     return m
 
 
-def guard(active, cand, t, mem_idx, hold_idx):
+def guard(active, cand, t, mem_idx, hold_idx, cv=None):
     g = pl.lib.pl_guard_default()
     mc, mn = pl.cases(t["F"][mem_idx], t["y"][mem_idx])
     hc, hn = pl.cases(t["F"][hold_idx], t["y"][hold_idx])
     r = pl.GuardReport()
-    pl.lib.pl_guard_check(C.byref(g), C.byref(active), C.byref(cand), mc, mn, hc, hn, C.byref(r))
+    cvp = (C.c_float * 4)(*cv) if cv is not None else None
+    pl.lib.pl_guard_check(C.byref(g), C.byref(active), C.byref(cand), mc, mn, hc, hn, cvp, C.byref(r))
     return pl.VERDICTS[r.verdict], r.reason.decode()
 
 
@@ -76,7 +77,6 @@ def run(seed=0, cfg_over=None):
         setattr(cfg, k, v)
     lesson, replay = s["lesson"], s["replay"]
     v2 = pl.learn(v1, (F[lesson], y[lesson]), (F[replay], y[replay]), cfg=cfg, gen=1)
-    verdict = guard(v1, v2, t, s["audit"], lesson)
     # what the guardian can know on the device: 5-fold, one lesson case per class held out per fold
     folds = []
     per = {c: lesson[y[lesson] == c] for c in range(4)}
@@ -86,6 +86,7 @@ def run(seed=0, cfg_over=None):
         vf = pl.learn(v1, (F[tr], y[tr]), (F[replay], y[replay]), cfg=cfg, gen=1)
         folds.append(pl.predict(vf, F[hold]) == y[hold])
     cv = np.array(folds)
+    verdict = guard(v1, v2, t, s["audit"], lesson, [float(cv[:, c].mean()) for c in range(4)])
     out = {
         "seed": seed, "cfg": {k: getattr(cfg, k) for k, _ in pl.LearnCfg._fields_},
         "v1": {"test1": pl.report(v1, F[s["test1"]], y[s["test1"]]), "test2": pl.report(v1, F[s["test2"]], y[s["test2"]])},

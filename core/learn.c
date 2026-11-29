@@ -98,7 +98,36 @@ int pl_learn_run(pl_learner *L, int max_steps) {
     return L->step >= L->cfg.iterations;
 }
 
+/* Recall of class c on the replay part of the training set. */
+static float replay_recall(const pl_learner *L, const pl_model *m, int c, int first_replay) {
+    int n = 0, ok = 0;
+    for (int i = first_replay; i < L->n; i++) {
+        if (L->cases[i].label != c) continue;
+        n++;
+        ok += pl_infer(m, L->cases[i].f, NULL) == c;
+    }
+    return n ? (float)ok / (float)n : 1.0f;
+}
+
 void pl_learn_finish(pl_learner *L, uint64_t generation, pl_model *out) {
+    /* Self-check on the replay memory: a newly taught class may not take over cases of a class the parent
+     * already recognised there. If it does, the new class's bias is lowered step by step until the parent's
+     * recall on the replay is restored (or 40 steps). The guardian later audits on memory the learner never saw. */
+    int first_replay = 0;
+    for (int i = 0; i < L->n; i++)
+        if (L->cases[i].origin != PL_ORIGIN_OPERATOR) { first_replay = i; break; }
+    uint32_t newmask = 0;
+    for (int i = 0; i < first_replay; i++) newmask |= 1u << L->cases[i].label;
+    newmask &= ~L->parent.class_mask;
+    for (int it = 0; it < 40 && newmask; it++) {
+        int bad = 0;
+        for (int c = 0; c < PL_NC; c++)
+            if ((L->parent.class_mask >> c) & 1u)
+                bad |= replay_recall(L, &L->cand, c, first_replay) < replay_recall(L, &L->parent, c, first_replay);
+        if (!bad) break;
+        for (int c = 0; c < PL_NC; c++)
+            if ((newmask >> c) & 1u) L->cand.b[c] -= 0.1f;
+    }
     *out = L->cand;
     out->parent = L->parent.generation;
     out->generation = generation;
