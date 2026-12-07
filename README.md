@@ -121,8 +121,12 @@ flowchart LR
 
 ## Run it
 
-Requirements: QNX SDP 8.0 (free under [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere)),
-QEMU, Python 3 with NumPy and SciPy, Node 20+.
+| | Tested configuration |
+|---|---|
+| QNX version | QNX OS 8.0, QNX SDP 8.0 (free non-commercial licence, [QNX Everywhere](https://qnx.software/en/developers/get-started/qnx-everywhere)) |
+| Target | x86_64 QNX image in QEMU, built with `mkqnximage --type=qemu` (`tools/qnx-image.sh`), 2 vCPUs, 1 GB; KVM used when `/dev/kvm` is available. `make -C qnx ARCH=aarch64le` builds for a Raspberry Pi |
+| Toolchain | `qcc -Vgcc_ntox86_64` (or `-Vgcc_ntoaarch64le`) from the SDP, C11 (`-std=gnu11 -Wall -Wextra -Werror`) |
+| Host | Linux, QEMU, Python 3 with NumPy and SciPy, Node 20+ |
 
 ```bash
 source ~/qnx800/qnxsdp-env.sh
@@ -154,6 +158,14 @@ Without a QNX target the dashboard can replay a recorded session: `node dash/ser
   domain (UCI HAR) are there so that the result does not rest on one dataset.
 - **The guardian refuses some honest lessons** (4 of 20 offline): when ball and outer-race faults overlap in
   the lesson, learning one costs the other on the audit memory, and the guardian says so instead of guessing.
+
+## Evidence of QNX use
+
+Everything that makes learning safe runs as QNX OS 8.0 processes built with `qcc` (`qnx/Makefile`) into a
+`mkqnximage` image (`tools/qnx-image.sh`) that starts them at boot. The table in
+[Why QNX](#why-qnx-and-what-it-enforces) points to each mechanism by file and function. The recordings in
+`sessions/` are the telemetry of those processes running on QNX, and `cat /dev/plastica` on the target prints the
+live state from the resource manager.
 
 ## Repository
 

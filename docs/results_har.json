@@ -21,7 +21,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball, nothing forgotten, 1 false alarms on the audit memory"
+   "learned lying, nothing forgotten, 1 false alarms on the audit memory"
   ],
   "test_windows": 2056
  },
@@ -47,7 +47,7 @@
   },
   "guardian": [
    "forgets",
-   "forgets outer_race: recall on memory 86% -> 71%"
+   "forgets standing: recall on memory 86% -> 71%"
   ],
   "test_windows": 2056
  },
@@ -73,7 +73,7 @@
   },
   "guardian": [
    "forgets",
-   "forgets outer_race: recall on memory 95% -> 84%"
+   "forgets standing: recall on memory 95% -> 84%"
   ],
   "test_windows": 2056
  },
@@ -99,7 +99,7 @@
   },
   "guardian": [
    "accept",
-   "learned ball, nothing forgotten, 5 false alarms on the audit memory"
+   "learned lying, nothing forgotten, 5 false alarms on the audit memory"
   ],
   "test_windows": 2056
  },

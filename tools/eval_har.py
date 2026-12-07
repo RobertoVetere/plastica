@@ -11,6 +11,7 @@ Five draws.
 import ctypes as C
 import json
 import os
+import re
 
 import numpy as np
 
@@ -23,6 +24,12 @@ HAR = os.path.join(pl.DATA, "HumanActivityRecognition")
 COLS = [0, 1, 2, 3, 4, 5, 40, 41, 42, 200, 123, 124, 125, 226, 239, 502]
 MAP = {4: 0, 1: 1, 6: 2, 5: 3}  # sitting (nominal), walking, standing are known; lying (6) is new -> slot 2
 NAMES = ["sitting", "walking", "lying (new)", "standing"]
+
+
+def har_reason(text):
+    """The C guardian names classes after the bearing domain; give them their activity names here."""
+    plain = [n.replace(" (new)", "") for n in NAMES]
+    return re.sub(r"\b(%s)\b" % "|".join(pl.CLASSES), lambda m: plain[pl.CLASSES.index(m.group(1))], text)
 
 
 def load(split):
@@ -66,7 +73,7 @@ def run(seed):
     rename = lambda d: {NAMES[pl.CLASSES.index(k)]: v for k, v in d["recall"].items()}
     return {"seed": seed, "v1": {"balanced_acc": rep1["balanced_acc"], "recall": rename(rep1)},
             "v2": {"balanced_acc": rep2["balanced_acc"], "recall": rename(rep2)},
-            "guardian": [pl.VERDICTS[r.verdict], r.reason.decode()], "test_windows": int(len(yte))}
+            "guardian": [pl.VERDICTS[r.verdict], har_reason(r.reason.decode())], "test_windows": int(len(yte))}
 
 
 if __name__ == "__main__":
