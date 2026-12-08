@@ -3,7 +3,7 @@
   "file": "media/music/plastica.mp3",
   "track_offset_s": 0.0,
   "fade_out_from_video_s": 159.8,
-  "level_lufs": -24,
+  "level_lufs": -25,
   "ducking": "sidechain ratio 2, threshold 0.05, attack 250 ms, release 1800 ms (about 3-4 dB, no pumping)"
  },
  "video_length_s": 162.8,

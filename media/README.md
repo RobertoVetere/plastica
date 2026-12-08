@@ -12,5 +12,5 @@ Edit decisions:
   technician starts the lesson.
 - The score drops to near silence before the attacks: the voice says "Now, let's try to make it worse" over it, and
   the music slams back in on "A poisoned lesson" (track 86.2 s). The gaps before line 07 are set for that.
-- Voice at -16 LUFS, music bed at -24 LUFS; gentle ducking under the voice (ratio 2, slow attack and release, about 3-4 dB) so it never pumps; fade-out over the last 3 s. `mix.py` renders the audio mix.
+- Voice at -16 LUFS, music bed at -25 LUFS; gentle ducking under the voice (ratio 2, slow attack and release, about 3-4 dB) so it never pumps; fade-out over the last 3 s. `mix.py` renders the audio mix.
 - Total length: see `video_length_s` (limit 3:00).

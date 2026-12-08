@@ -1,7 +1,7 @@
 import json, subprocess, sys
 name, music = sys.argv[1], sys.argv[2]
 E = json.load(open(f'{name}.edit.json')); P = E['lines']; T = E['video_length_s']; n = len(P)
-MUSIC_LUFS = -24          # overall bed level, well under the voice (-16)
+MUSIC_LUFS = -25          # overall bed level, well under the voice (-16)
 inp, f = [], []
 for i, l in enumerate(P):
     inp += ['-i', f"{name}/{l['file']}"]; ms = int(l['video_start'] * 1000)
