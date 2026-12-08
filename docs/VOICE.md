@@ -22,3 +22,9 @@ MP3 44.1 kHz 192 kbps.
 | 09 | results | On public bearing data, the same C code takes a never-seen fault from zero to seventy-five percent, at speeds it never trained on, with zero false alarms. The same learner and guardian teach a wearable to recognise lying down. |
 | 10 | architecture | Six Q-N-X processes. Message passing, sporadic scheduling, locked-down abilities, a resource manager, and a supervisor. The learner is treated as hostile… and the operating system is what makes learning on the machine safe. |
 | 11 | title card | [warm] Plastica. It learns on the machine. It can never make the machine worse. |
+
+## Single take (what was actually recorded)
+
+The narration may arrive as one file per video (`lifeline.mp3`, `plastica.mp3`), generated with Multilingual v2
+and a `<break time="2.0s" />` between lines. Split it back into the numbered lines with
+`ffmpeg -i <file> -af silencedetect=noise=-40dB:d=1.5 -f null -` (each 2 s break marks the end of a line).
