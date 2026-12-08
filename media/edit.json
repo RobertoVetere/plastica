@@ -1,0 +1,88 @@
+{
+ "music": {
+  "file": "media/music/plastica.mp3",
+  "track_offset_s": 0.0,
+  "fade_out_from_video_s": 159.8,
+  "duck_under_voice_db": -14
+ },
+ "video_length_s": 162.8,
+ "lines": [
+  {
+   "line": 1,
+   "file": "01.wav",
+   "video_start": 0,
+   "video_end": 9.37,
+   "text": "This robot's elbow bearing is watched by a model trained at the factory. Every third of a second, a real vibration window. Watch the second row."
+  },
+  {
+   "line": 2,
+   "file": "02.wav",
+   "video_start": 12.31,
+   "video_end": 19.82,
+   "text": "These are ball faults. The factory never saw one, so the model calls them something else. Zero percent detected."
+  },
+  {
+   "line": 3,
+   "file": "03.wav",
+   "video_start": 22.76,
+   "video_end": 35.74,
+   "text": "A technician labels 20 windows. The controller learns from them on its own CPU in a sandboxed process that QNX keeps on a budget without privileges and without access to the live model."
+  },
+  {
+   "line": 4,
+   "file": "04.wav",
+   "video_start": 38.67,
+   "video_end": 54.93,
+   "text": "A separate guardian judges the candidate on evidence the learner never saw. Nothing forgotten. No new false alarms. The new fault recognized on cases it did not train on. Then it runs in shadow, next to the live model."
+  },
+  {
+   "line": 5,
+   "file": "05.wav",
+   "video_start": 57.87,
+   "video_end": 68.33,
+   "text": "Promotion is one atomic switch, exactly between two windows. The machine now catches ball faults, and the old model is one click away."
+  },
+  {
+   "line": 6,
+   "file": "06.wav",
+   "video_start": 71.27,
+   "video_end": 79.08,
+   "text": "The learner only gets the CPU time the one kilohertz control loop leaves free. QNX enforces it."
+  },
+  {
+   "line": 7,
+   "file": "07.wav",
+   "video_start": 83.58,
+   "video_end": 104.38,
+   "text": "Now, let's try to make it worse. A poisoned lesson. Refused. Mislabeled. Refused. A candidate corrupted after sealing. Refused by its checksum. A learner that runs away. QNX's sporadic scheduler keeps it below everything that matters, and the guardian kills it at its deadline."
+  },
+  {
+   "line": 8,
+   "file": "08.wav",
+   "video_start": 105.58,
+   "video_end": 117.7,
+   "text": "Kill the diagnosis process, back in milliseconds, with the model that was active. Burn every CPU. Diagnosis keeps running, and the learner simply waits its turn."
+  },
+  {
+   "line": 9,
+   "file": "09.wav",
+   "video_start": 118.9,
+   "video_end": 135.18,
+   "text": "On public bearing data, the same C code takes a never seen fault from 0 to 75 percent, at speeds it never trained on, with zero false alarms. The same learner and guardian teach a wearable to recognize lying down."
+  },
+  {
+   "line": 10,
+   "file": "10.wav",
+   "video_start": 136.38,
+   "video_end": 152.31,
+   "text": "Six QNX processes. Message passing, sporadic scheduling, lockdown abilities, a resource manager, and a supervisor. The learner is treated as hostile, and the operating system is what makes learning on the machine safe."
+  },
+  {
+   "line": 11,
+   "file": "11.wav",
+   "video_start": 154.31,
+   "video_end": 160.34,
+   "text": "Plastica. It learns on the machine. It can never make the machine worse."
+  }
+ ]
+}
