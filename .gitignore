@@ -7,3 +7,4 @@ node_modules/
 dash/dist/
 tests/build/
 /data
+dash/public/session.jsonl

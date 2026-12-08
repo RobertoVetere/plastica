@@ -6,6 +6,7 @@
   "description": "Live dashboard for Plastica on QNX 8.0: bridges the device's TCP telemetry to the browser.",
   "scripts": {
     "build": "vite build",
+    "build:static": "cp ../sessions/demo_tcg.jsonl public/session.jsonl && vite build --mode static",
     "dev": "vite",
     "start": "node server.mjs",
     "replay": "node server.mjs --replay ../sessions/demo.jsonl"

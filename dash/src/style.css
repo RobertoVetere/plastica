@@ -146,3 +146,6 @@ button:disabled { opacity: .45; cursor: default; }
 #events li.k8 { border-color: var(--blue); }
 
 @media (max-width: 1300px) { main { grid-template-columns: 1fr 1fr; height: auto; } .left { grid-column: span 2; } .stage { min-height: 360px; } }
+
+.only-static { display: none; }
+body.static .only-static { display: inline; }

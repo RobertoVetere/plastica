@@ -142,7 +142,9 @@ cd dash && npm install && npm run build && npm start    # http://localhost:8080
 target and saves what happened. `make -C tests` runs the unit tests of the core on the host.
 On the target: `cat /dev/plastica`, `echo "teach" > /dev/plastica`, `echo "teach poison" > /dev/plastica`.
 
-Without a QNX target the dashboard can replay a recorded session: `node dash/server.mjs --replay sessions/demo_tcg.jsonl`.
+Without a QNX target the dashboard can replay a recorded session: `node dash/server.mjs --replay sessions/demo_tcg.jsonl`,
+or as a static page with no server at all: `cd dash && npm run build:static && npx vite preview` (this is what the
+hosted demo runs; `?t=<seconds>&paused` jumps to a moment of the recording, `?speed=<x>` changes the pace).
 
 ## Honest limits
 

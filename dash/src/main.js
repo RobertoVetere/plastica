@@ -7,7 +7,31 @@ const cell = createCell($("scene"));
 
 // ------------------------------------------------------------------ connection
 let ws, replay = false;
+// Static build (`npm run build:static`): no server and no device. The page replays a session recorded on QNX.
+// URL parameters for reviews and video capture: ?t=<seconds> starts there, ?paused stops there, ?speed=<x>.
+const STATIC = import.meta.env.MODE === "static";
+async function playStatic() {
+  const q = new URLSearchParams(location.search);
+  const start = Number(q.get("t") ?? 0), speed = Math.max(0.1, Number(q.get("speed") ?? 1)), paused = q.has("paused");
+  const text = await (await fetch("session.jsonl")).text();
+  const lines = text.split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  onLine({ history: { recs: [], events: [] }, accel: "recorded on QNX OS 8.0 in QEMU without KVM · timings not representative" });
+  document.body.classList.add("static");
+  let i = 0;
+  for (; i < lines.length && lines[i].t <= start; i++) onLine(lines[i]);
+  if (paused) { document.body.dataset.ready = "1"; return; }
+  document.body.dataset.ready = "1";
+  const step = () => {
+    if (i >= lines.length) { i = 0; recs.length = 0; }
+    const L = lines[i++], next = lines[i];
+    onLine(L);
+    const dt = next && next.t > L.t ? (next.t - L.t) * 1000 : 100;
+    setTimeout(step, Math.min(dt, 1000) / speed);
+  };
+  step();
+}
 function connect() {
+  if (STATIC) return;
   ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
   ws.onmessage = (m) => { try { onLine(JSON.parse(m.data)); } catch (e) { console.error(e); } };
   ws.onclose = () => { setLink(false); setTimeout(connect, 1000); };
@@ -18,6 +42,7 @@ function setLink(up) {
   el.querySelector("b").textContent = up ? (replay ? "replay of a QNX session" : "live from QNX") : "no device";
 }
 connect();
+if (STATIC) playStatic();
 document.querySelectorAll("button[data-cmd]").forEach((b) => b.addEventListener("click", () => {
   let cmd = b.dataset.cmd;
   if (cmd === "hog") cmd = b.classList.contains("on") ? "hog off" : "hog on";
@@ -180,7 +205,7 @@ function onLine(L) {
     recs.push(...L.history.recs);
     events(L.history.events);
     if (L.accel) $("accel").textContent = L.accel;
-    replay = L.accel === "recorded";
+    replay = L.accel === "recorded" || STATIC;
     if (replay) document.querySelectorAll("button[data-cmd]").forEach((b) => (b.disabled = true));
     return;
   }
