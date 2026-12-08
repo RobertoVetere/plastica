@@ -28,3 +28,15 @@ MP3 44.1 kHz 192 kbps.
 The narration may arrive as one file per video (`lifeline.mp3`, `plastica.mp3`), generated with Multilingual v2
 and a `<break time="2.0s" />` between lines. Split it back into the numbered lines with
 `ffmpeg -i <file> -af silencedetect=noise=-40dB:d=1.5 -f null -` (each 2 s break marks the end of a line).
+
+## Recorded narration
+
+`media/voice/narration.mp3` is the take used in the video (ElevenLabs, voice "Jarnathan", one file). It came
+without the 2 s breaks, so it was split with word timestamps (faster-whisper `small.en`) instead:
+`media/voice/lines.json` gives each line's cut points, half-way through the breath between lines. To rebuild the
+numbered files, loudness-normalised for the mix (-16 LUFS, -1.5 dBTP):
+
+```bash
+ffmpeg -i media/voice/narration.mp3 -af loudnorm=I=-16:TP=-1.5:LRA=7 -ar 48000 -ac 1 /tmp/norm.wav
+python3 -c "import json,subprocess;[subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/norm.wav','-ss',str(l['start']),'-to',str(l['end']),l['file']]) for l in json.load(open('media/voice/lines.json'))]"
+```

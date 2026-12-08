@@ -1,0 +1,79 @@
+[
+ {
+  "line": 1,
+  "file": "01.wav",
+  "start": 0.0,
+  "end": 9.37,
+  "text": "This robot's elbow bearing is watched by a model trained at the factory. Every third of a second, a real vibration window. Watch the second row."
+ },
+ {
+  "line": 2,
+  "file": "02.wav",
+  "start": 9.37,
+  "end": 16.88,
+  "text": "These are ball faults. The factory never saw one, so the model calls them something else. Zero percent detected."
+ },
+ {
+  "line": 3,
+  "file": "03.wav",
+  "start": 16.88,
+  "end": 29.86,
+  "text": "A technician labels 20 windows. The controller learns from them on its own CPU in a sandboxed process that QNX keeps on a budget without privileges and without access to the live model."
+ },
+ {
+  "line": 4,
+  "file": "04.wav",
+  "start": 29.86,
+  "end": 46.12,
+  "text": "A separate guardian judges the candidate on evidence the learner never saw. Nothing forgotten. No new false alarms. The new fault recognized on cases it did not train on. Then it runs in shadow, next to the live model."
+ },
+ {
+  "line": 5,
+  "file": "05.wav",
+  "start": 46.12,
+  "end": 56.58,
+  "text": "Promotion is one atomic switch, exactly between two windows. The machine now catches ball faults, and the old model is one click away."
+ },
+ {
+  "line": 6,
+  "file": "06.wav",
+  "start": 56.58,
+  "end": 64.39,
+  "text": "The learner only gets the CPU time the one kilohertz control loop leaves free. QNX enforces it."
+ },
+ {
+  "line": 7,
+  "file": "07.wav",
+  "start": 64.39,
+  "end": 85.19,
+  "text": "Now, let's try to make it worse. A poisoned lesson. Refused. Mislabeled. Refused. A candidate corrupted after sealing. Refused by its checksum. A learner that runs away. QNX's sporadic scheduler keeps it below everything that matters, and the guardian kills it at its deadline."
+ },
+ {
+  "line": 8,
+  "file": "08.wav",
+  "start": 85.19,
+  "end": 97.31,
+  "text": "Kill the diagnosis process, back in milliseconds, with the model that was active. Burn every CPU. Diagnosis keeps running, and the learner simply waits its turn."
+ },
+ {
+  "line": 9,
+  "file": "09.wav",
+  "start": 97.31,
+  "end": 113.59,
+  "text": "On public bearing data, the same C code takes a never seen fault from 0 to 75 percent, at speeds it never trained on, with zero false alarms. The same learner and guardian teach a wearable to recognize lying down."
+ },
+ {
+  "line": 10,
+  "file": "10.wav",
+  "start": 113.59,
+  "end": 129.52,
+  "text": "Six QNX processes. Message passing, sporadic scheduling, lockdown abilities, a resource manager, and a supervisor. The learner is treated as hostile, and the operating system is what makes learning on the machine safe."
+ },
+ {
+  "line": 11,
+  "file": "11.wav",
+  "start": 129.52,
+  "end": 135.549,
+  "text": "Plastica. It learns on the machine. It can never make the machine worse."
+ }
+]
