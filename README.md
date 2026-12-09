@@ -5,6 +5,8 @@ and that can never be made worse by what it learns. Built on QNX OS 8.0.**
 
 ![Plastica dashboard: live from QNX](docs/img/dashboard.png)
 
+**Live dashboard (replay of a QNX session):** [plastica-iota.vercel.app](https://plastica-iota.vercel.app/) · **Demo video:** [`media/plastica-demo.mp4`](media/plastica-demo.mp4)
+
 Condition-monitoring models are trained once at the factory and then frozen. When a machine in the field starts
 failing in a way the factory never saw, the model is blind to it, and fixing that today means collecting data,
 retraining offline, re-validating and redeploying: weeks, while the machine keeps running blind.
@@ -144,7 +146,7 @@ On the target: `cat /dev/plastica`, `echo "teach" > /dev/plastica`, `echo "teach
 
 Without a QNX target the dashboard can replay a recorded session: `node dash/server.mjs --replay sessions/demo_tcg.jsonl`,
 or as a static page with no server at all: `cd dash && npm run build:static && npx vite preview` (this is what the
-hosted demo runs; `?t=<seconds>&paused` jumps to a moment of the recording, `?speed=<x>` changes the pace).
+[hosted demo](https://plastica-iota.vercel.app/) runs; `?t=<seconds>&paused` jumps to a moment of the recording, `?speed=<x>` changes the pace).
 
 ## Honest limits
 

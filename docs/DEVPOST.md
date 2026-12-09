@@ -2,6 +2,8 @@
 
 Category: **Robotics & Medical**. Bonus: **Best use of QNX-specific Technologies**.
 
+Links: live dashboard [https://plastica-iota.vercel.app/](https://plastica-iota.vercel.app/) (replay of a session recorded on QNX) · code [github.com/RobertoVetere/plastica](https://github.com/RobertoVetere/plastica) · video `media/plastica-demo.mp4`
+
 ## Tagline (one line)
 
 A machine that learns a new fault from 20 examples on its own QNX controller, while it keeps working, and can never be made worse by what it learns.
