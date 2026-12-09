@@ -19,6 +19,12 @@ async function playStatic() {
   document.body.classList.add("static");
   let i = 0;
   for (; i < lines.length && lines[i].t <= start; i++) onLine(lines[i]);
+  // ?capture: the video renderer moves the session clock itself, frame by frame (forward only).
+  if (q.has("capture")) {
+    window.__plastica = { seek: (t) => { while (i < lines.length && lines[i].t <= t) onLine(lines[i++]); } };
+    document.body.dataset.ready = "1";
+    return;
+  }
   if (paused) { document.body.dataset.ready = "1"; return; }
   document.body.dataset.ready = "1";
   const step = () => {

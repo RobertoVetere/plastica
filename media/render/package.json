@@ -1,0 +1,9 @@
+{
+  "name": "video-render",
+  "private": true,
+  "type": "module",
+  "description": "Frame-by-frame capture of the demo video shots (Playwright drives a virtual clock; ffmpeg encodes).",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

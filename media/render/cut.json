@@ -1,0 +1,10 @@
+{
+ "note": "Clips in order on the edit.json timeline (video seconds). Dashboard shots come from frames.mjs + shots.mjs, the rest from ../remotion.",
+ "segments": [
+  {"clip": "learn.mp4", "start": 0.0, "end": 83.6, "fade_in": 0.4},
+  {"clip": "attack.mp4", "start": 83.6, "end": 118.3, "fade_out": 0.3},
+  {"clip": "results.mp4", "start": 118.3, "end": 136.0, "fade_in": 0.3, "fade_out": 0.25},
+  {"clip": "qnx-arch.mp4", "start": 136.0, "end": 153.6, "fade_in": 0.25, "fade_out": 0.3},
+  {"clip": "end-card.mp4", "start": 153.6, "end": 162.8, "fade_in": 0.3}
+ ]
+}
