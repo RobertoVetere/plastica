@@ -7,6 +7,24 @@ and that can never be made worse by what it learns. Built on QNX OS 8.0.**
 
 **Live dashboard (replay of a QNX session):** [plastica-iota.vercel.app](https://plastica-iota.vercel.app/) · **Demo video:** [`media/plastica-demo.mp4`](media/plastica-demo.mp4)
 
+## Where to check
+
+Every claim, where it appears in the [demo video](media/plastica-demo.mp4) and where to verify it in this repository.
+
+| Claim | Video | Repository |
+|---|---|---|
+| The factory model cannot see ball faults (0 %) | 0:00–0:20 | [Results](#results); `sessions/demo_tcg.jsonl` |
+| A 20-window lesson, learned on the device by a sandboxed process | 0:22–0:36 | `qnx/learnd.c`: `sporadic()` (`SCHED_SPORADIC` budget), `lock_down()` (`procmgr_ability()` deny + lock, runs as `qnxuser`) |
+| The guardian audits on memory the learner never saw, then runs the candidate in shadow | 0:38–0:55 | `qnx/guardiand.c` (`learn_job()`), `core/guard.c` |
+| Promotion is atomic, between two windows; rollback is one click | 0:57–1:08 | `qnx/inferd.c` (one model slot read per window) |
+| The learner only gets the CPU the control loop leaves free | 1:11–1:19 | `qnx/learnd.c` `sporadic()`; `qnx/plantd.c` (1 kHz loop on timer pulses) |
+| Poisoned, mislabelled and corrupted lessons refused; runaway learner killed at its deadline | 1:23–1:44 | [attack table](#results); `core/guard.c`; `qnx/guardiand.c` `watchdog_thread()`; `tools/scenario.py`; `sessions/` |
+| Diagnosis killed: back in milliseconds; noisy neighbour on every CPU | 1:45–1:58 | `qnx/superd.c` (supervisor, shared model store); `sessions/` |
+| Ball faults 0 % → 74.6 % on public data at unseen speeds; a wearable learns "lying" 0 % → 98.7 % | 1:58–2:15 | `tools/eval_offline.py`, `docs/results_offline.json`, `docs/PROTOCOL.md`; `tools/eval_har.py`, `docs/results_har.json` |
+| Runs on QNX OS 8.0: the real boot of our image, Plastica's processes start, then how the six processes talk | 2:16–2:33 | `tools/qnx-image.sh` (mkqnximage), `qnx/Makefile` (qcc), `qnx/superd.c` |
+| Live state and commands through a resource manager | | `qnx/ctl.c` (`cat /dev/plastica`) |
+| Core unit tests | | `make -C tests` (`tests/test_core.c`) |
+
 Condition-monitoring models are trained once at the factory and then frozen. When a machine in the field starts
 failing in a way the factory never saw, the model is blind to it, and fixing that today means collecting data,
 retraining offline, re-validating and redeploying: weeks, while the machine keeps running blind.
